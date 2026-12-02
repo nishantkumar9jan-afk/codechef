@@ -1,0 +1,38 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void solve() {
+    int n;
+    string s;
+    cin >> n >> s;
+
+    int ops = 0;
+    for (int i = 2; i < n; ++i) {
+        if (s[i] == s[i - 1] && s[i - 1] == s[i - 2]) {
+            ++ops;
+            char next_char = (i + 1 < n) ? s[i + 1] : '\0';
+            for (char ch = 'a'; ch <= 'z'; ++ch) {
+                if (ch != s[i - 1] && ch != next_char) {
+                    s[i] = ch;
+                    break;
+                }
+            }
+        }
+    }
+
+    cout << ops << "\n";
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    return 0;
+}
