@@ -1,0 +1,46 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+void solve() {
+    int n, x, y;
+    cin >> n >> x >> y;
+
+    vector<long long> a(n + 1);
+    vector<int> b(n + 1);
+
+    for (int i = 1; i <= n; ++i) {
+        cin >> a[i];
+    }
+    for (int i = 1; i <= n; ++i) {
+        cin >> b[i];
+    }
+
+    int lo = min(b[x], b[y]);
+    int hi = max(b[x], b[y]);
+
+    long long ans = a[x] * a[y];
+    long long extra_multiplier = a[x] + a[y];
+
+    for (int k = 1; k <= n; ++k) {
+        if (k != x && k != y && lo < b[k] && b[k] < hi) {
+            ans += a[k] * extra_multiplier;
+        }
+    }
+
+    cout << ans << "\n";
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int t;
+    if (cin >> t) {
+        while (t--) {
+            solve();
+        }
+    }
+    return 0;
+}
