@@ -1,0 +1,35 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+
+    int cumulative1 = 0;
+    int cumulative2 = 0;
+    int max_lead = 0;
+    int winner = 0;
+
+    for (int i = 0; i < n; i++) {
+        int s, t;
+        cin >> s >> t;
+
+        // Update cumulative scores
+        cumulative1 += s;
+        cumulative2 += t;
+
+        // Calculate the current lead and determine the leader for this round
+        int current_lead = cumulative1 - cumulative2;
+        
+        if (abs(current_lead) > max_lead) {
+            max_lead = abs(current_lead);
+            // If current_lead is positive, Player 1 is winning; otherwise, Player 2
+            winner = (current_lead > 0) ? 1 : 2;
+        }
+    }
+
+    cout << winner << " " << max_lead << endl;
+
+    return 0;
+}
