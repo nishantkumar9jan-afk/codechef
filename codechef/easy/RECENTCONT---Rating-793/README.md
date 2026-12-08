@@ -4,47 +4,105 @@
 
 ## Problem
 
-_Description not available._
+### Recent contest problems
+
+ *CodeChef recently revamped its practice page to make it easier for users to identify the next problems they should solve by introducing some new features:* 
+
+- Recent Contest Problems - Contains only problems from the last 2 contests
+- Separate Un-Attempted, Attempted, and All tabs
+- Problem Difficulty Rating - The Recommended dropdown menu has various difficulty ranges so that you can attempt the problems most suited to your experience
+- Popular Topics and Tags
+
+Chef has been participating regularly in rated contests but missed the last two contests due to his college exams. He now wants to solve them and so he visits the practice page to view these problems.
+
+Given a list of $N$ contest codes, where each contest code is either `START38` or `LTIME108`, help Chef count how many problems were featured in each of the contests.
+
+### Input Format
+- First line will contain $T$, number of test cases. Then the test cases follow.
+- Each test case contains of two lines of input.
+- First line of input contains the total count of problems that appeared in the two recent contests - $N$.
+- Second line of input contains the list of $N$ contest codes. Each code is either START38 or LTIME108, to which each problem belongs.
+### Output Format
+
+For each test case, output two integers in a single new line - the first integer should be the number of problems in `START38`, and the second integer should be the number of problems in `LTIME108`.
+
+### Constraints
+- $1 \leq T \leq 10$
+- $1 \leq N \leq 1000$
+- Each of the contest codes will be either START38 or LTIME108.
+### Sample 1:
+Input
+Output
+
+```
+4
+3
+START38 LTIME108 START38
+4
+LTIME108 LTIME108 LTIME108 START38
+2
+LTIME108 LTIME108
+6
+START38 LTIME108 LTIME108 LTIME108 START38 LTIME108
+
+```
+
+```
+2 1
+1 3
+0 2
+2 4
+
+```
+
+### Explanation:
+
+ **Test case $1$:**  There are $2$ `START38`s in the input, which means that there were $2$ problems in `START38`. Similarly, there was $1$ problem in `LTIME108`.
+
+ **Test case $2$:**  There is $1$ `START38` in the input, which means that there was $1$ problem in `START38`. Similarly, there were $3$ problems in `LTIME108`.
+
+ **Test case $3$:**  There are no `START38`s in the input, which means that were $0$ problems in `START38`. Similarly, there were $2$ problems in `LTIME108`.
+
+ **Test case $4$:**  There are $2$ `START38`s in the input, which means that there were $2$ problems in `START38`. Similarly, there were $4$ problems in `LTIME108`.
 
 ## Solution
 
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T18:26:24.389Z  
+**Submitted:** 2026-12-08T17:24:09.387Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-void solve() {
-    int n;
-    cin >> n;
-    vector<int> a(n);
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-    }
-    
-    // Find the largest index with a non-zero coefficient
-    int degree = 0;
-    for (int i = 0; i < n; i++) {
-        if (a[i] != 0) {
-            degree = i;
-        }
-    }
-    cout << degree << "\n";
-}
-
 int main() {
+    // Fast I/O
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    
-    int t;
-    cin >> t;
-    while (t--) {
-        solve();
+
+    int T;
+    cin >> T;
+    while (T--) {
+        int N;
+        cin >> N;
+        
+        int start_count = 0;
+        int ltime_count = 0;
+        
+        for (int i = 0; i < N; i++) {
+            string code;
+            cin >> code;
+            if (code == "START38") {
+                start_count++;
+            } else if (code == "LTIME108") {
+                ltime_count++;
+            }
+        }
+        
+        cout << start_count << " " << ltime_count << "\n";
     }
-    
+
     return 0;
 }
 ```
